@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelSprout Marketplace</title>
+<style>
+:root{--ink:#17142b;--muted:#6c6880;--purple:#7138e8;--blue:#16b9e8;--bg:#f7f6fc;--line:#e8e4f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:radial-gradient(circle at 85% 10%,#3b2a83,transparent 34%),linear-gradient(120deg,#17142b,#251650 60%,#102d55);color:white;padding:22px max(5vw,20px) 76px}
+.hidden{display:none!important}.auth-screen{position:fixed;inset:0;z-index:200;background:linear-gradient(130deg,#17142b,#251650 60%,#102d55);display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:min(100%,520px);background:#fff;border-radius:22px;padding:26px;box-shadow:0 24px 80px #0005}.auth-card h1{margin:4px 0 8px}.auth-card .brand{color:#17142b;margin-bottom:18px}.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:auto}.brand{font-weight:900;letter-spacing:.07em;font-size:1.1rem}.brand span{color:#b69aff}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{color:#eee9ff;text-decoration:none;font-size:.92rem}
+.hero{max-width:1180px;margin:65px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.eyebrow{color:#c4afff;text-transform:uppercase;font-size:.76rem;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.02;margin:14px 0}.hero h1 span{color:#b69aff}.hero p{color:#e2dcf5;line-height:1.7;max-width:620px}.hero-card{background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:25px;backdrop-filter:blur(8px)}.hero-card strong{font-size:2.5rem;display:block}.hero-card small{color:#ded4fa}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,var(--purple),#9458f5);color:white;text-decoration:none;font-weight:800;cursor:pointer}.btn.secondary{background:#eee8ff;color:#5125b6}.btn.dark{background:var(--ink)}main{max-width:1180px;margin:-35px auto 70px;padding:0 20px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 12px 35px #2b1a5010;margin-bottom:25px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted);font-size:.92rem;line-height:1.6}.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price{border:1px solid var(--line);border-radius:15px;padding:18px}.price b{display:block;font-size:1.6rem;margin:8px 0;color:var(--purple)}.price small{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.88rem;font-weight:750}input,select,textarea{width:100%;border:1px solid #dcd6eb;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.hint{font-size:.8rem;color:var(--muted)}.total{background:#f1ecff;border-radius:13px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.total strong{font-size:1.5rem;color:#592bbd}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.product img{width:100%;height:175px;object-fit:cover;background:#eee}.product-body{padding:15px}.tag{display:inline-block;background:#eee8ff;color:#5528b8;border-radius:30px;padding:5px 9px;font-size:.72rem;font-weight:800}.product h3{margin:10px 0 5px}.product .price-text{font-weight:850;font-size:1.1rem}.empty{padding:35px;text-align:center;border:1px dashed #cfc6e5;border-radius:15px;color:var(--muted)}.buy-btn{width:100%;margin-top:8px}
+.modal-backdrop{position:fixed;inset:0;background:#100b24b8;display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:20px;padding:22px;width:min(100%,560px);max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0004}
+.modal h2{margin-top:0}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.order-card{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
+footer{background:#17142b;color:#ddd6ef;padding:30px 20px;text-align:center;font-size:.85rem}footer b{color:white}.notice{background:#fff8e8;border:1px solid #f2dfad;color:#76571b;border-radius:12px;padding:13px;font-size:.85rem;line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;margin-top:42px}.pricing{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.navlinks{gap:10px}.navlinks a{font-size:.8rem}.hero{margin-top:30px}.panel{padding:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.products{grid-template-columns:1fr}.pricing{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">PIXEL<span>SPROUT</span> MARKETPLACE</div><div class="navlinks"><a href="#market">Marketplace</a><a href="#sellerDashboard">Seller dashboard</a><a href="#orders">Orders</a><button class="btn secondary" id="accountButton" type="button">Sign up / account</button></div></nav>
+<div class="hero">
+<div><div class="eyebrow">A place to promote products</div><h1>Show your products.<br><span>Reach more people.</span></h1><p>PixelSprout helps sellers showcase products and create promotional campaigns. Choose advertising to promote your own listings, or request a marketplace listing so interested buyers can contact you.</p><a class="btn" href="#submit">List a product</a></div>
+<div class="hero-card"><div class="eyebrow">Simple starter pricing</div><strong>KSh 100</strong><small>for up to 2 products</small><hr style="border:0;border-top:1px solid #ffffff35;margin:20px 0"><div style="display:flex;justify-content:space-between"><span>Seller-submitted products</span><b>✓</b></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Advertising or marketplace</span><b>✓</b></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Worldwide audience</span><b>🌍</b></div></div>
+</div>
+</header>
+<div class="auth-screen" id="signupScreen"><div class="auth-card"><div class="brand">PIXEL<span style="color:#7138e8">SPROUT</span></div><div class="eyebrow" style="color:#7138e8">SELLER REGISTRATION</div><h1>Create your seller account</h1><p class="muted">Sign up first. Your seller dashboard will open next, where you can add products and set prices.</p><form id="signupForm"><div class="formgrid"><div class="field full"><label for="accountName">Your name / business name</label><input id="accountName" required maxlength="70" autocomplete="name"></div><div class="field full"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required maxlength="120" autocomplete="email"></div><div class="field full"><label for="accountPhone">Phone number</label><input id="accountPhone" required maxlength="20" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel"></div><div class="field full"><label for="accountPassword">Create password</label><input id="accountPassword" type="password" minlength="6" required autocomplete="new-password"><span class="hint">Demo only: do not use a password you use elsewhere. This file does not provide secure online accounts.</span></div></div><button class="btn" style="width:100%;margin-top:16px" type="submit">Finish signing up →</button></form><p class="hint" style="margin-top:14px">This prototype stores demo account details only in this browser. A secure server is needed before public launch.</p></div></div>
+<main>
+<section class="panel hidden" id="sellerDashboard"><div class="dashboard-top"><div><div class="eyebrow" style="color:#7138e8">SELLER WORKSPACE</div><h2 style="margin:6px 0">Welcome, <span id="welcomeSeller">Seller</span></h2><p class="muted">Add products, set your price and choose where buyers should send payment.</p></div><button class="btn secondary" type="button" id="signOutButton">Sign out</button></div><div class="total" style="margin:14px 0"><div><b>Commission on every completed sale</b><div class="hint">PixelSprout keeps 10%; seller gets 90%</div></div><strong>10%</strong></div><div class="notice">Payment methods and payout details are saved as listing information in this demo. Actual M-Pesa, card or bank transfers are not connected yet.</div></section>
+<section class="panel" id="commission">
+<div class="section-head"><div><h2>Seller payout &amp; PixelSprout fee</h2><div class="muted">PixelSprout platform commission: 10% of each completed marketplace sale.</div></div><span class="tag">10% PLATFORM FEE</span></div>
+<div class="notice">The 10% fee calculator is a preview only. Real customer payments, automatic 10% commission deductions, and bank payouts require a verified payment provider, business/guardian approval where required, and a secure server backend. Never put bank passwords, PINs, or API secrets in this HTML file. Any government taxes are separate.</div>
+<div class="formgrid" style="margin-top:16px;align-items:end">
+<div class="field"><label for="saleAmount">Sale amount (KSh)</label><input id="saleAmount" type="number" min="1" step="0.01" value="1000" inputmode="decimal" placeholder="Enter sale amount"></div>
+<div class="field"><label>Commission rate</label><input value="10% (fixed)" readonly aria-label="Fixed commission rate of 10 percent"></div>
+</div>
+<div class="total" style="margin-top:16px"><div><b>Seller receives (90%)</b><div class="hint">After the PixelSprout platform fee</div></div><strong id="sellerPayout">KSh 900.00</strong></div>
+<div class="total" style="margin-top:10px;background:#f7f4ff"><div><b>PixelSprout earns (10%)</b><div class="hint">Platform commission</div></div><strong id="platformFee">KSh 100.00</strong></div>
+<p class="hint" id="commissionError" role="status" aria-live="polite">Example: KSh 1,000 sale = KSh 100 commission + KSh 900 seller payout.</p>
+</section>
+<section class="panel hidden" id="submit"><div class="section-head"><div><h2>Add a product to sell</h2><div class="muted">Enter your product details, price, contact number and preferred payment method.</div></div></div>
+<div class="notice">Only list products you own or have permission to sell. Your listing will appear in this browser demo. Real public publishing requires a connected website backend.</div>
+<form id="productForm" style="margin-top:18px">
+<div class="formgrid">
+<div class="field"><label for="seller">Seller / business name</label><input id="seller" required maxlength="70" placeholder="Your shop or business name" readonly></div>
+<div class="field"><label for="contact">Seller phone number</label><input id="contact" required maxlength="20" inputmode="tel" placeholder="07XXXXXXXX" readonly></div>
+<div class="field"><label for="productName">Product name</label><input id="productName" required maxlength="80" placeholder="e.g. Handmade leather bag"></div>
+<div class="field"><label for="category">Category</label><select id="category"><option>Fashion</option><option>Electronics</option><option>Home & living</option><option>Beauty</option><option>Food</option><option>Art & crafts</option><option>Other</option></select></div>
+<div class="field"><label for="productPrice">Product selling price (KSh)</label><input id="productPrice" type="number" min="0" step="1" required placeholder="e.g. 2500"></div>
+<div class="field"><label for="sellerPayment">How should buyers pay you?</label><select id="sellerPayment"><option value="M-Pesa">M-Pesa</option><option value="Bank transfer">Bank transfer</option><option value="Cash on delivery / pickup">Cash on delivery / pickup</option><option value="Other">Other payment method</option></select></div>
+<div class="field"><label for="sellerPayDetail">M-Pesa number / payment details</label><input id="sellerPayDetail" maxlength="100" required placeholder="Enter the number or payment instructions"></div>
+<div class="field"><label for="mode">Listing type</label><select id="mode"><option>Marketplace listing</option><option>Both advertising and selling</option><option>Advertising</option></select></div>
+<div class="field full"><label for="description">Product description</label><textarea id="description" maxlength="500" required placeholder="Describe the product, condition, size, colour and delivery area..."></textarea></div>
+<div class="field"><label for="imageFile">Product image (optional)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">Image preview is stored only in this browser demo.</span></div>
+</div>
+<div class="total" style="margin:18px 0"><div><b>Your earnings after PixelSprout commission</b><div class="hint">10% commission · 90% to you</div></div><strong id="fee">KSh 0</strong></div><div class="hint" id="sellerFeeBreakdown" style="margin-top:-8px;margin-bottom:14px">Enter a price to see your payout and PixelSprout fee.</div>
+<div class="actions"><button class="btn" type="submit">Publish product</button><button class="btn secondary" type="reset">Clear form</button></div>
+<p class="hint">Demo only: listings are saved on this device. No real customer payment or payout is processed.</p>
+</form></section>
+<section class="panel" id="market"><div class="section-head"><div><h2>Marketplace showcase</h2><div class="muted">Approved sample listings and products added in this browser.</div></div><button class="btn secondary" id="clearDemo" type="button">Clear local demo listings</button></div>
+<div class="products" id="productGrid">
+<div class="product"><img alt="Example handmade tote bag" src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=700&q=80"><div class="product-body"><span class="tag">SAMPLE LISTING</span><h3>Everyday Canvas Tote</h3><p class="muted">A sample product card to demonstrate how seller listings may appear.</p><div class="price-text">KSh 1,200</div><p class="hint">Example seller · Replace with a real approved listing</p></div></div>
+<div class="product"><img alt="Example wristwatch" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80"><div class="product-body"><span class="tag">SAMPLE LISTING</span><h3>Classic Everyday Watch</h3><p class="muted">A sample product card to demonstrate the marketplace layout.</p><div class="price-text">KSh 2,500</div><p class="hint">Example seller · Replace with a real approved listing</p></div></div>
+<div class="product"><img alt="Example headphones" src="https://images.unsplash.com/photo-1509377244-b9827e1e6d8e?w=700&q=80"><div class="product-body"><span class="tag">SAMPLE LISTING</span><h3>Wireless Headphones</h3><p class="muted">A sample product card to demonstrate the marketplace layout.</p><div class="price-text">KSh 3,000</div><p class="hint">Example seller · Replace with a real approved listing</p></div></div>
+</div></section>
+<section class="panel"><h2>How PixelSprout works</h2><div class="pricing"><div><b>1. Submit</b><p class="muted">Seller shares product details and confirms permission to advertise.</p></div><div><b>2. Review</b><p class="muted">PixelSprout checks the listing and agrees the package.</p></div><div><b>3. Promote</b><p class="muted">Create agreed promotional content and publish approved listings.</p></div><div><b>4. Connect</b><p class="muted">Interested buyers contact the seller directly to arrange purchase.</p></div></div><div class="notice" style="margin-top:15px">PixelSprout is a promotional listing service in this starter version, not an escrow or payment processor. Sellers remain responsible for accurate product information, buyer payments, delivery, returns and customer support. Do not list prohibited, counterfeit, unsafe or restricted products.</div></section>
+
+<section class="panel" id="orders">
+ <div class="section-head"><div><h2>Order dashboard</h2><div class="muted">Orders placed on this device appear here. This is a local demo dashboard.</div></div><button class="btn secondary" id="refreshOrders" type="button">Refresh orders</button></div>
+ <div id="orderList" class="empty">No orders yet. Purchases will appear here.</div>
+</section>
+<div class="modal-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+ <div class="modal">
+  <div class="section-head"><div><h2 id="checkoutTitle">Complete your order</h2><div class="muted" id="checkoutProduct"></div></div><button class="btn secondary" type="button" id="closeCheckout">Close</button></div>
+  <form id="checkoutForm">
+   <div class="formgrid">
+    <div class="field"><label for="buyerName">Your name</label><input id="buyerName" required maxlength="70" autocomplete="name"></div>
+    <div class="field"><label for="buyerPhone">Phone number</label><input id="buyerPhone" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 07XXXXXXXX"></div>
+    <div class="field full"><label for="fulfilment">How would you like to receive it?</label><select id="fulfilment"><option value="delivery">Home delivery (estimated within 1 day)</option><option value="pickup">Pickup at an agreed collection point</option></select></div>
+    <div class="field full" id="deliveryAddressField"><label for="buyerAddress">Delivery area / address</label><textarea id="buyerAddress" maxlength="250" placeholder="Enter delivery details"></textarea></div>
+    <div class="field full"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option value="pay-on-delivery">Pay on delivery / collection (confirm with seller)</option><option value="mpesa">M-Pesa (payment setup required)</option></select></div>
+    <div class="field full"><label for="orderNote">Order note (optional)</label><textarea id="orderNote" maxlength="250" placeholder="Any useful delivery or product details"></textarea></div>
+   </div>
+   <div class="total" style="margin-top:16px"><div><b>Order total</b><div class="hint">Final payment is confirmed separately</div></div><strong id="checkoutTotal">KSh 0</strong></div>
+   <div class="notice" style="margin-top:12px">Delivery timing is an estimate and must be confirmed by the seller. For pickup, the exact collection point will be shared privately after arrangements are confirmed. Do not publish a private home address.</div>
+   <div class="modal-actions"><button class="btn" type="submit">Place order</button><button class="btn secondary" type="button" id="cancelCheckout">Cancel</button></div>
+  </form>
+ </div>
+</div>
+<div class="modal-backdrop" id="confirmationBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+ <div class="modal">
+  <h2 id="confirmationTitle">Order received!</h2>
+  <p id="confirmationMessage" class="muted"></p>
+  <div class="notice">This website demo records the order on this device only. It does not charge the customer or transfer money to a bank account. The 10% commission and 90% seller amount are calculations, not actual transfers.</div>
+  <div class="modal-actions"><button class="btn" type="button" id="doneConfirmation">Done</button></div>
+ </div>
+</div>
+</main>
+<footer><b>PIXELSPROUT MARKETPLACE</b><br>Small ideas. Big digital impact.<br><span>Worldwide product promotion · Demo starter website</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+function updateFee(){const amount=Number($('productPrice').value);const valid=Number.isFinite(amount)&&amount>0;$('fee').textContent=valid?'KSh '+(amount*.9).toLocaleString('en-KE',{maximumFractionDigits:2}):'KSh 0';$('sellerFeeBreakdown').textContent=valid?'PixelSprout commission: KSh '+(amount*.1).toFixed(2)+' · Your earnings: KSh '+(amount*.9).toFixed(2):'Enter a price to see your payout and PixelSprout fee.';}
+$('productPrice').addEventListener('input',updateFee);
+
+const saleAmountInput=$('saleAmount');
+function updateCommission(){
+ const amount=Number(saleAmountInput.value);
+ const valid=Number.isFinite(amount)&&amount>0;
+ $('commissionError').textContent=valid?'Preview only. The payment is not processed by this demo.':'Enter a sale amount greater than KSh 0.';
+ $('sellerPayout').textContent=valid?'KSh '+(amount*0.90).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+ $('platformFee').textContent=valid?'KSh '+(amount*0.10).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+}
+saleAmountInput.addEventListener('input',updateCommission);
+
+const KEY='pixelsprout_marketplace_demo_v1';
+function getItems(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function saveItems(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function render(){const grid=$('productGrid');grid.querySelectorAll('[data-local-listing="true"]').forEach(node=>node.remove());const items=getItems();items.forEach(item=>{const card=document.createElement('article');card.className='product';card.dataset.localListing='true';const img=document.createElement('img');img.alt='Seller-submitted product preview';img.src=item.image||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80';const body=document.createElement('div');body.className='product-body';const tag=document.createElement('span');tag.className='tag';tag.textContent='LOCAL DEMO · PENDING REVIEW';const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('p');p.className='muted';p.textContent=item.description;const price=document.createElement('div');price.className='price-text';price.textContent='KSh '+Number(item.price).toLocaleString();const seller=document.createElement('p');seller.className='hint';seller.textContent=item.seller+' · '+item.mode+' · Contact: '+item.contact+' · Payment: '+(item.paymentMethod||'Contact seller');const payout=document.createElement('p');payout.className='hint';payout.textContent='Seller receives KSh '+Number(item.sellerPayout??Number(item.price)*.9).toFixed(2)+' after 10% PixelSprout commission.';body.append(tag,h,p,price,seller,payout);card.append(img,body);grid.append(card);});}
+const ACCOUNT_KEY='pixelsprout_seller_account_v1';
+function getAccount(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null')}catch(e){return null}}
+function showSellerWorkspace(account){$('signupScreen').classList.add('hidden');$('sellerDashboard').classList.remove('hidden');$('submit').classList.remove('hidden');$('welcomeSeller').textContent=account.name;$('seller').value=account.name;$('contact').value=account.phone;$('seller').readOnly=true;$('contact').readOnly=true;}
+$('signupForm').addEventListener('submit',e=>{e.preventDefault();const account={name:$('accountName').value.trim(),email:$('accountEmail').value.trim(),phone:$('accountPhone').value.trim()};try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));}catch(err){alert('Could not save account in this browser.');return;}showSellerWorkspace(account);$('sellerDashboard').scrollIntoView({behavior:'smooth'});});
+$('accountButton').addEventListener('click',()=>{const account=getAccount();if(account){showSellerWorkspace(account);$('sellerDashboard').scrollIntoView({behavior:'smooth'});}else{$('signupScreen').classList.remove('hidden');}});
+$('signOutButton').addEventListener('click',()=>{localStorage.removeItem(ACCOUNT_KEY);$('sellerDashboard').classList.add('hidden');$('submit').classList.add('hidden');$('signupScreen').classList.remove('hidden');});
+const existingAccount=getAccount();if(existingAccount)showSellerWorkspace(existingAccount);else{$('sellerDashboard').classList.add('hidden');$('submit').classList.add('hidden');}
+
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();let image='';const file=$('imageFile').files[0];if(file){if(file.size>1500000){alert('Please use an image smaller than 1.5 MB.');return;}image=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file);});}
+const price=Number($('productPrice').value);if(!Number.isFinite(price)||price<=0){alert('Enter a selling price greater than zero.');return;}const item={seller:$('seller').value.trim(),contact:$('contact').value.trim(),paymentMethod:$('sellerPayment').value,paymentDetails:$('sellerPayDetail').value.trim(),name:$('productName').value.trim(),category:$('category').value,price:price,commission:price*.10,sellerPayout:price*.90,mode:$('mode').value,description:$('description').value.trim(),image};
+const items=getItems();items.push(item);try{saveItems(items)}catch(err){alert('Could not save this item in this browser. Try a smaller image.');return;}
+alert('Product added to your local PixelSprout marketplace demo. 10% commission is calculated and 90% is shown as your earnings. Real online publishing and payment collection are not connected.');$('productForm').reset();$('seller').value=(getAccount()||{}).name||'';$('contact').value=(getAccount()||{}).phone||'';updateFee();render();$('market').scrollIntoView({behavior:'smooth'});});
+$('clearDemo').addEventListener('click',()=>{if(confirm('Remove locally saved demo submissions from this browser?')){localStorage.removeItem(KEY);location.reload();}});
+render();updateFee();updateCommission();
+
+const ORDER_KEY='pixelsprout_orders_v1';
+let selectedProduct=null;
+function readOrders(){try{return JSON.parse(localStorage.getItem(ORDER_KEY)||'[]')}catch(e){return[]}}
+function writeOrders(orders){localStorage.setItem(ORDER_KEY,JSON.stringify(orders))}
+function openCheckout(name,price){
+ selectedProduct={name,price:Number(price)};
+ $('checkoutProduct').textContent=name;
+ $('checkoutTotal').textContent='KSh '+Number(price).toLocaleString('en-KE')+' · Seller: KSh '+(Number(price)*.9).toFixed(2)+' · PixelSprout: KSh '+(Number(price)*.1).toFixed(2);
+ $('checkoutBackdrop').classList.add('open');
+ $('buyerName').focus();
+}
+function closeCheckout(){$('checkoutBackdrop').classList.remove('open')}
+document.querySelectorAll('.buy-btn').forEach(btn=>btn.addEventListener('click',()=>openCheckout(btn.dataset.name,btn.dataset.price)));
+$('closeCheckout').addEventListener('click',closeCheckout);
+$('cancelCheckout').addEventListener('click',closeCheckout);
+$('fulfilment').addEventListener('change',()=>{
+ const pickup=$('fulfilment').value==='pickup';
+ $('deliveryAddressField').style.display=pickup?'none':'flex';
+ $('buyerAddress').required=!pickup;
+});
+$('checkoutForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!selectedProduct)return;
+ const method=$('fulfilment').value;
+ const order={
+  id:'PS-'+Date.now().toString().slice(-8),
+  product:selectedProduct.name,
+  amount:selectedProduct.price,
+  platformCommission:selectedProduct.price*.10,
+  sellerPayout:selectedProduct.price*.90,
+  buyer:$('buyerName').value.trim(),
+  phone:$('buyerPhone').value.trim(),
+  fulfilment:method,
+  address:method==='delivery'?$('buyerAddress').value.trim():'',
+  payment:$('paymentMethod').value,
+  note:$('orderNote').value.trim(),
+  status:'Awaiting seller confirmation',
+  paymentStatus:'Not paid through this demo',
+  createdAt:new Date().toLocaleString()
+ };
+ const orders=readOrders();orders.unshift(order);writeOrders(orders);
+ closeCheckout();
+ $('confirmationMessage').textContent=method==='delivery'
+  ?'Your order '+order.id+' for '+order.product+' has been recorded. Estimated delivery: within 1 day, subject to seller confirmation.'
+  :'Your order '+order.id+' for '+order.product+' has been recorded. The seller will privately confirm an agreed pickup point and time.';
+ $('confirmationBackdrop').classList.add('open');
+ $('checkoutForm').reset();
+ $('deliveryAddressField').style.display='flex';
+ $('buyerAddress').required=true;
+ renderOrders();
+});
+$('doneConfirmation').addEventListener('click',()=>{$('confirmationBackdrop').classList.remove('open');$('orders').scrollIntoView({behavior:'smooth'});});
+function renderOrders(){
+ const list=$('orderList'),orders=readOrders();
+ list.innerHTML='';
+ if(!orders.length){list.className='empty';list.textContent='No orders yet. Purchases will appear here.';return;}
+ list.className='';
+ orders.forEach(o=>{
+  const card=document.createElement('div');card.className='order-card';
+  const title=document.createElement('strong');title.textContent=o.product+' · '+o.id;
+  const details=document.createElement('p');details.className='muted';
+  details.textContent='KSh '+Number(o.amount).toLocaleString('en-KE')+' · '+o.buyer+' · '+o.phone+' · '+(o.fulfilment==='delivery'?'Delivery requested':'Pickup requested');
+  const status=document.createElement('p');status.className='hint';status.textContent=o.status+' · '+o.paymentStatus+' · '+o.createdAt;
+  card.append(title,details,status);list.append(card);
+ });
+}
+$('refreshOrders').addEventListener('click',renderOrders);
+renderOrders();
+
+</script>
+</body></html>
